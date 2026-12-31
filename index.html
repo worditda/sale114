@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>미국 세일 알리미 — 미국 전역 모든 세일·쿠폰 매일 업데이트</title>
+<meta name="description" content="미국 전역 모든 세일·쿠폰을 매일 확인해 모읍니다. 대형 매장부터 한국마켓 전단, 실제 쿠폰까지 — 지역별 세일 찾기 지원.">
+<meta name="theme-color" content="#0047ab">
+<meta property="og:type" content="website">
+<meta property="og:title" content="미국 세일 알리미">
+<meta property="og:description" content="미국 전역 모든 세일·쿠폰 매일 업데이트">
+<meta property="og:image" content="https://worditda.github.io/sale114/og.jpg">
+<meta property="og:url" content="https://worditda.github.io/sale114/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="미국 세일 알리미">
+<meta name="twitter:description" content="미국 전역 모든 세일·쿠폰 매일 업데이트">
+<meta name="twitter:image" content="https://worditda.github.io/sale114/og.jpg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="세일알리미">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root{
+    --cobalt:#0047ab; --cobalt2:#0066d6; --cobalt-dark:#003a8c;
+    --navy:#0a1e50; --ink:#1c2733; --gray:#5b6a7a;
+    --bg:#eef3fa; --gold:#c9a227; --gold2:#f0d47a; --gold-dark:#9a7b14;
+    --red:#d92d20; --card:#ffffff;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html{scroll-behavior:smooth;}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;}
+  .wrap{max-width:640px; margin:0 auto; padding-bottom:48px;}
+  .bhs{font-family:"Black Han Sans","Pretendard Variable",sans-serif; font-weight:400;}
+
+  header{
+    background:
+      radial-gradient(120% 90% at 85% -10%, rgba(201,162,39,.30) 0%, rgba(201,162,39,0) 55%),
+      linear-gradient(155deg,#003a8c 0%, #0047ab 48%, #0066d6 100%);
+    color:#fff; padding:26px 20px 22px; position:relative; overflow:hidden;
+    box-shadow:0 10px 30px rgba(0,58,140,.35);
+  }
+  header::after{content:""; position:absolute; left:0; right:0; bottom:0; height:5px;
+    background:linear-gradient(90deg,var(--gold-dark),var(--gold2),var(--gold));}
+  header h1{margin:0; font-size:40px; letter-spacing:.5px; line-height:1.05;}
+  header .sub{margin-top:8px; font-size:16px; font-weight:600; color:#dceaff;}
+  header .stats{margin-top:12px; display:inline-block; background:rgba(255,255,255,.14);
+    border:1px solid rgba(255,255,255,.35); border-radius:999px; padding:6px 14px; font-size:13.5px; font-weight:600;}
+  #installBtn{margin-top:14px; display:none; width:100%; border:none; cursor:pointer;
+    background:linear-gradient(90deg,var(--gold),var(--gold2)); color:var(--navy);
+    font-family:inherit; font-size:16.5px; font-weight:800; padding:13px 16px; border-radius:14px;
+    box-shadow:0 6px 16px rgba(0,0,0,.25);}
+  #installBtn:active{transform:scale(.99);}
+
+  section{padding:18px 16px 0;}
+  h2.sec{margin:0 0 10px; font-size:21px; color:var(--navy); display:flex; align-items:center; gap:8px;}
+  h2.sec .cnt{font-family:"Pretendard Variable"; font-size:12.5px; font-weight:800; background:var(--cobalt); color:#fff;
+    border-radius:999px; padding:3px 10px;}
+
+  .finder{background:var(--card); border-radius:16px; padding:14px; box-shadow:0 2px 10px rgba(10,30,80,.07);}
+  .finder .row{display:flex; gap:8px;}
+  .finder input{flex:1; min-width:0; border:2px solid #cfdcf2; border-radius:12px; padding:11px 12px;
+    font-size:15.5px; font-family:inherit; outline:none;}
+  .finder input:focus{border-color:var(--cobalt);}
+  .finder button{border:none; background:var(--cobalt); color:#fff; font-family:inherit; font-weight:800;
+    font-size:15px; padding:0 18px; border-radius:12px; cursor:pointer;}
+  .chips{display:flex; flex-wrap:wrap; gap:6px; margin-top:11px;}
+  .chip{border:1.5px solid #cfdcf2; background:#f4f8ff; color:var(--navy); border-radius:999px;
+    padding:6px 11px; font-size:13px; font-weight:700; cursor:pointer; font-family:inherit;}
+  .chip.on{background:var(--cobalt); border-color:var(--cobalt); color:#fff;}
+  .chip .n{color:var(--gold-dark); font-weight:800;}
+  .chip.on .n{color:var(--gold2);}
+  .regionNote{margin-top:10px; font-size:13px; color:var(--gray); display:none;}
+  .regionNote b{color:var(--cobalt);}
+
+  .mapCard{background:var(--card); border-radius:16px; padding:12px 10px 8px; box-shadow:0 2px 10px rgba(10,30,80,.07);}
+  .mapCard svg{width:100%; height:auto; display:block;}
+  .mapHint{font-size:12px; color:var(--gray); text-align:center; padding:2px 0 6px;}
+
+  .socalCard{background:linear-gradient(160deg,#eaf3ff,#fff8e6); border:1.5px solid #cfdcf2;
+    border-radius:16px; padding:14px; box-shadow:0 2px 10px rgba(10,30,80,.07);}
+  .socalCard svg{width:100%; height:auto; display:block;}
+  .socalStores{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px;}
+  .socalStores span{background:#fff; border:1.5px solid #e2e8f0; border-radius:999px; padding:5px 10px;
+    font-size:12.5px; font-weight:700; color:var(--navy);}
+  .bigBtn{margin-top:12px; width:100%; border:none; cursor:pointer; background:var(--cobalt); color:#fff;
+    font-family:inherit; font-size:15.5px; font-weight:800; padding:12px; border-radius:12px;}
+
+  .tabs{display:flex; gap:8px; padding:18px 16px 0;}
+  .tab{flex:1; border:none; cursor:pointer; font-family:inherit; font-size:17px; font-weight:800;
+    padding:12px; border-radius:14px; background:#dde7f5; color:var(--navy);}
+  .tab.on{background:var(--cobalt); color:#fff; box-shadow:0 6px 14px rgba(0,71,171,.3);}
+  .tab .n{color:var(--gold-dark);} .tab.on .n{color:var(--gold2);}
+
+  .catRow{display:flex; gap:6px; overflow-x:auto; padding:12px 16px 2px; scrollbar-width:none;}
+  .catRow::-webkit-scrollbar{display:none;}
+  .cat{flex:0 0 auto; border:2px solid transparent; border-radius:999px; padding:7px 12px;
+    font-size:13.5px; font-weight:800; cursor:pointer; font-family:inherit; color:#fff; opacity:.92;}
+  .cat.on{outline:3px solid rgba(0,71,171,.35); opacity:1;}
+  .cat.allc{background:var(--navy);}
+  .searchRow{padding:10px 16px 0;}
+  .searchRow input{width:100%; border:2px solid #cfdcf2; border-radius:12px; padding:11px 12px;
+    font-size:15.5px; font-family:inherit; outline:none; background:#fff;}
+  .searchRow input:focus{border-color:var(--cobalt);}
+
+  .grid{display:grid; grid-template-columns:1fr 1fr; gap:9px; padding:12px 16px 0;}
+  .card{background:var(--card); border-radius:14px; overflow:hidden; box-shadow:0 2px 8px rgba(10,30,80,.08);
+    display:flex; flex-direction:column;}
+  .card .thumb{height:86px; background:#e8eef7; position:relative; flex:0 0 auto;}
+  .card .thumb img{width:100%; height:100%; object-fit:cover; display:block;}
+  .card .disc{position:absolute; top:6px; right:6px; background:linear-gradient(90deg,var(--gold),var(--gold2));
+    color:var(--navy); font-weight:900; font-size:13px; border-radius:8px; padding:3px 7px;
+    box-shadow:0 2px 6px rgba(0,0,0,.2);}
+  .card .body{padding:8px 9px 9px; display:flex; flex-direction:column; gap:4px; flex:1;}
+  .badges{display:flex; flex-wrap:wrap; gap:4px;}
+  .badge{font-size:10.5px; font-weight:800; border-radius:6px; padding:2px 6px; color:#fff;}
+  .badge.store{color:#fff;}
+  .badge.scope{background:#eef2f7; color:var(--navy);}
+  .badge.cond{background:#fff3d6; color:#8a6d1a;}
+  .badge.mine{background:linear-gradient(90deg,var(--gold),var(--gold2)); color:var(--navy);}
+  .card h3{margin:0; font-size:13.5px; line-height:1.3; font-weight:700;
+    display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; min-height:35px;}
+  .desc{font-size:11.5px; color:var(--gray); line-height:1.35;
+    display:-webkit-box; -webkit-line-clamp:1; -webkit-box-orient:vertical; overflow:hidden;}
+  .priceRow{display:flex; align-items:baseline; gap:5px; margin-top:auto;}
+  .price{font-size:18px; font-weight:900; color:var(--cobalt); letter-spacing:-.3px;}
+  .orig{font-size:11.5px; color:#9aa7b5; text-decoration:line-through;}
+  .meta{font-size:11px; color:var(--gray);}
+  .meta .end{font-weight:700; color:#33691e;}
+  .meta .end.soon{color:var(--red);}
+  .cardBtns{display:flex; gap:5px; margin-top:5px;}
+  .goBtn{flex:1; text-align:center; text-decoration:none; background:var(--cobalt); color:#fff;
+    font-size:13px; font-weight:800; padding:8px 4px; border-radius:9px;}
+  .telBtn{flex:0 0 auto; text-decoration:none; background:#eef4ff; color:var(--cobalt); border:1.5px solid #cfdcf2;
+    font-size:13px; font-weight:800; padding:7px 9px; border-radius:9px;}
+
+  .cpn .thumb{height:74px;}
+  .codeChip{margin-top:2px; display:flex; align-items:center; gap:6px; background:#0a1e50; color:#fff;
+    border-radius:9px; padding:7px 9px; cursor:pointer;}
+  .codeChip .lab{font-size:10.5px; color:var(--gold2); font-weight:800;}
+  .codeChip .code{font-size:15px; font-weight:900; letter-spacing:1px;}
+  .codeChip .cp{margin-left:auto; font-size:11px; color:#bcd2ff;}
+  .empty{padding:34px 20px; text-align:center; color:var(--gray); font-size:14.5px;}
+  footer{padding:26px 20px 0; text-align:center; color:var(--gray); font-size:12.5px; line-height:1.6;}
+
+  .modalBg{position:fixed; inset:0; background:rgba(5,15,40,.55); display:none; z-index:50;
+    align-items:flex-end; justify-content:center;}
+  .modalBg.show{display:flex;}
+  .modal{background:#fff; width:100%; max-width:640px; border-radius:20px 20px 0 0; padding:22px 20px 30px;}
+  .modal h3{margin:0 0 10px; font-size:19px; color:var(--navy);}
+  .modal p{margin:6px 0; font-size:14.5px; line-height:1.55; color:var(--ink);}
+  .modal .x{margin-top:14px; width:100%; border:none; background:var(--cobalt); color:#fff;
+    font-family:inherit; font-size:15.5px; font-weight:800; padding:12px; border-radius:12px; cursor:pointer;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1 class="bhs">미국 세일 알리미</h1>
+    <div class="sub">미국 전역 모든 세일, 한곳에</div>
+    <div><span class="stats" id="statsLine">불러오는 중…</span></div>
+    <button id="installBtn" type="button">📲 홈 화면에 추가</button>
+  </header>
+
+  <section>
+    <h2 class="sec">📍 내 지역 찾기</h2>
+    <div class="finder">
+      <div class="row">
+        <input id="regionInput" type="text" placeholder="도시명 또는 ZIP 입력 (예: 부에나파크, 90621)" autocomplete="off">
+        <button id="regionBtn" type="button">적용</button>
+      </div>
+      <div class="chips" id="regionChips"></div>
+      <div class="regionNote" id="regionNote"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec">🗺️ 미전국 세일 지도 <span class="cnt" id="mapCnt"></span></h2>
+    <div class="mapCard">
+      <svg id="usMap" viewBox="0 0 396 238" role="img" aria-label="미국 세일 지도"></svg>
+      <div class="mapHint">지역 배지를 누르면 그 지역 세일이 먼저 보여요</div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec">🌴 남가주 상세 지도 <span class="cnt" id="socalCnt"></span></h2>
+    <div class="socalCard">
+      <svg id="socalMap" viewBox="0 0 400 210" role="img" aria-label="남가주 상세 지도"></svg>
+      <div class="socalStores" id="socalStores"></div>
+      <button class="bigBtn" id="socalBtn" type="button">남가주 세일 보기</button>
+    </div>
+  </section>
+
+  <div class="tabs">
+    <button class="tab on" id="tabDeals" type="button">세일 <span class="n" id="dealCnt"></span></button>
+    <button class="tab" id="tabCoupons" type="button">쿠폰 <span class="n" id="cpnCnt"></span></button>
+  </div>
+
+  <div id="dealsView">
+    <div class="catRow" id="catRow"></div>
+    <div class="searchRow"><input id="searchInput" type="search" placeholder="상품·매장 검색 (예: 신라면, Costco)" autocomplete="off"></div>
+    <div class="grid" id="dealGrid"></div>
+    <div class="empty" id="dealEmpty" style="display:none">조건에 맞는 세일이 없어요.</div>
+  </div>
+
+  <div id="couponsView" style="display:none">
+    <div class="grid" id="cpnGrid"></div>
+    <div class="empty" id="cpnEmpty" style="display:none">지금 쓸 수 있는 쿠폰이 없어요.</div>
+  </div>
+
+  <footer>
+    가격은 확인 시점 기준이며 매장 사정으로 바뀔 수 있습니다.<br>
+    미국 세일 알리미 · 매일 아침 새로 확인해 업데이트합니다.
+  </footer>
+</div>
+
+<div class="modalBg" id="guideModal">
+  <div class="modal">
+    <h3 class="bhs">홈 화면에 추가하는 법</h3>
+    <div id="guideIos">
+      <p>🍎 <b>아이폰</b>: 아래 순서대로 눌러주세요.</p>
+      <p>1) Safari로 이 페이지를 열기<br>2) 아래쪽 <b>공유 버튼</b>(□↑) 누르기<br>3) <b>홈 화면에 추가</b> 누르기<br>4) <b>추가</b> 누르면 끝!</p>
+    </div>
+    <div id="guideAndroid">
+      <p>🤖 <b>갤럭시·안드로이드</b>: Chrome 또는 삼성 인터넷에서</p>
+      <p>1) 오른쪽 위 <b>메뉴(⋮)</b> 누르기<br>2) <b>홈 화면에 추가</b> 또는 <b>앱 설치</b> 누르기<br>3) <b>추가</b> 누르면 끝!</p>
+    </div>
+    <button class="x" id="guideClose" type="button">닫기</button>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script>
+(function(){
+"use strict";
+var D = window.SALE_DATA || {lastUpdated:"", deals:[], coupons:[]};
+var deals = D.deals || [], coupons = D.coupons || [];
+var state = {tab:"deals", cat:"전체", region:null, regionLabel:"", query:""};
+
+var CAT_ORDER = ["전자제품","생활·주방","패션","식품·마트","뷰티·건강","장난감","스포츠·아웃도어","자동차용품","반려동물","사무·학용품","한국마켓","식당","기타"];
+var CAT_COLORS = {"전자제품":"#2563eb","생활·주방":"#0891b2","패션":"#db2777","식품·마트":"#16a34a","뷰티·건강":"#9333ea","장난감":"#ea580c","스포츠·아웃도어":"#0d9488","자동차용품":"#475569","반려동물":"#b45309","사무·학용품":"#4f46e5","한국마켓":"#dc2626","식당":"#e11d48","기타":"#64748b"};
+var STORE_PALETTE = ["#0047ab","#0e7a3d","#b3540a","#7c3aed","#be185d","#0f766e","#a16207","#1d4ed8","#9d174d","#365314","#8c4a00","#155e75"];
+function storeColor(name){ var h=0; for(var i=0;i<name.length;i++){ h=(h*31+name.charCodeAt(i))>>>0; } return STORE_PALETTE[h%STORE_PALETTE.length]; }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+function fmt(n){ if(n===null||n===undefined||n==="") return ""; var v=Number(n); return "$"+v.toLocaleString("en-US",{minimumFractionDigits:(v%1?2:0),maximumFractionDigits:2}); }
+function korDate(iso){ if(!iso) return ""; var p=iso.split("-"); return Number(p[1])+"월 "+Number(p[2])+"일"; }
+function fullKorDate(iso){ if(!iso) return ""; var p=iso.split("-"); return p[0]+"년 "+Number(p[1])+"월 "+Number(p[2])+"일"; }
+function daysUntil(iso){ if(!iso||!D.lastUpdated) return 999; return Math.round((new Date(iso+"T00:00:00")-new Date(D.lastUpdated+"T00:00:00"))/86400000); }
+
+/* ---------- header ---------- */
+document.getElementById("statsLine").textContent = "오늘 "+deals.length+"개 세일 · 쿠폰 "+coupons.length+"개 · "+fullKorDate(D.lastUpdated)+" 확인";
+document.getElementById("dealCnt").textContent = deals.length;
+document.getElementById("cpnCnt").textContent = coupons.length;
+
+/* ---------- region data ---------- */
+var regionCounts = {};
+deals.forEach(function(d){ if(d.scope==="지역 매장"&&d.region){ regionCounts[d.region]=(regionCounts[d.region]||0)+1; } });
+var SHORT = {"남가주 LA·오렌지카운티":"남가주","북가주 베이지역":"베이지역","뉴욕·뉴저지":"뉴욕·뉴저지","워싱턴DC·버지니아·메릴랜드":"DC·버지니아","메릴랜드·버지니아":"DC·버지니아","피닉스·애리조나":"피닉스","덴버·콜로라도":"덴버"};
+function shortOf(r){ return SHORT[r]||r; }
+
+/* ---------- US tile map ---------- */
+var TILES = [["AK",0,0],["ME",11,0],["VT",10,1],["WA",0,1],["ID",1,1],["MT",2,1],["ND",3,1],["MN",4,1],["WI",5,1],["MI",6,1],["NY",9,1],["NH",11,1],["MA",10,2],["OR",0,2],["NV",1,2],["WY",2,2],["SD",3,2],["IA",4,2],["IL",5,2],["IN",6,2],["OH",7,2],["PA",8,2],["NJ",9,2],["RI",11,2],["CT",10,3],["CA",0,3],["UT",1,3],["CO",2,3],["NE",3,3],["MO",4,3],["KY",5,3],["WV",6,3],["VA",7,3],["MD",8,3],["DE",9,3],["AZ",1,4],["NM",2,4],["KS",3,4],["AR",4,4],["TN",5,4],["NC",6,4],["SC",7,4],["DC",8,4],["HI",0,5],["OK",3,5],["LA",4,5],["MS",5,5],["AL",6,5],["GA",7,5],["TX",3,6],["FL",8,6]];
+var MARKERS = [
+ {labels:["시애틀"], x:16, y:49}, {labels:["포틀랜드"], x:16, y:82},
+ {labels:["북가주 베이지역"], x:11, y:103}, {labels:["새크라멘토"], x:40, y:99},
+ {labels:["남가주 LA·오렌지카운티"], x:13, y:131}, {labels:["샌디에이고"], x:41, y:141},
+ {labels:["라스베이거스"], x:49, y:82}, {labels:["피닉스·애리조나"], x:49, y:148},
+ {labels:["덴버·콜로라도"], x:82, y:115}, {labels:["달라스"], x:110, y:193},
+ {labels:["휴스턴"], x:141, y:221}, {labels:["미니애폴리스"], x:148, y:49},
+ {labels:["시카고"], x:181, y:82}, {labels:["디트로이트"], x:214, y:49},
+ {labels:["세인트루이스"], x:161, y:115}, {labels:["오하이오"], x:247, y:82},
+ {labels:["테네시"], x:181, y:148}, {labels:["노스캐롤라이나"], x:214, y:148},
+ {labels:["아틀란타"], x:247, y:181}, {labels:["플로리다"], x:280, y:214},
+ {labels:["워싱턴DC·버지니아·메릴랜드","메릴랜드·버지니아"], x:280, y:115},
+ {labels:["필라델피아"], x:263, y:76}, {labels:["뉴욕·뉴저지"], x:313, y:82},
+ {labels:["보스턴"], x:346, y:82}
+];
+(function buildMap(){
+  var svg = document.getElementById("usMap"), NS="http://www.w3.org/2000/svg", html="";
+  TILES.forEach(function(t){
+    var x=t[1]*33+2, y=t[2]*33+2;
+    html += '<rect x="'+x+'" y="'+y+'" width="29" height="29" rx="5" fill="#dbe8fa" stroke="#b9d0f2"/>';
+    html += '<text x="'+(x+14.5)+'" y="'+(y+18)+'" text-anchor="middle" font-size="9.5" font-weight="700" fill="#33619e">'+t[0]+'</text>';
+  });
+  var totalRegional = 0;
+  MARKERS.forEach(function(m){
+    var cnt = 0; m.labels.forEach(function(l){ cnt += regionCounts[l]||0; });
+    if(!cnt) return;
+    totalRegional += cnt;
+    html += '<g class="marker" data-labels="'+esc(m.labels.join("|"))+'" style="cursor:pointer">'
+      + '<circle cx="'+m.x+'" cy="'+m.y+'" r="11.5" fill="#c9a227" stroke="#ffffff" stroke-width="2.5"/>'
+      + '<text x="'+m.x+'" y="'+(m.y+3.5)+'" text-anchor="middle" font-size="'+(cnt>=10?9:10.5)+'" font-weight="900" fill="#0a1e50">'+cnt+'</text>'
+      + '<title>'+esc(m.labels.map(shortOf).join(" / "))+' 세일 '+cnt+'개</title></g>';
+  });
+  svg.innerHTML = html;
+  document.getElementById("mapCnt").textContent = "지역 세일 "+totalRegional+"개";
+  Array.prototype.forEach.call(svg.querySelectorAll(".marker"), function(g){
+    g.addEventListener("click", function(){
+      var labels = g.getAttribute("data-labels").split("|");
+      applyRegion(labels, labels.map(shortOf).join("·"));
+      document.getElementById("dealGrid").scrollIntoView({behavior:"smooth", block:"start"});
+    });
+  });
+})();
+
+/* ---------- SoCal detail map ---------- */
+(function buildSocal(){
+  var socal = deals.filter(function(d){ return d.region==="남가주 LA·오렌지카운티"; });
+  document.getElementById("socalCnt").textContent = socal.length+"개";
+  var svg = document.getElementById("socalMap");
+  var html = "";
+  html += '<rect x="0" y="0" width="118" height="210" fill="#bfe0f5"/>';
+  html += '<text x="34" y="112" font-size="12" font-weight="800" fill="#2b6ea8" transform="rotate(-90 34 112)" text-anchor="middle">태평양 Pacific Ocean</text>';
+  html += '<path d="M118,14 L268,8 L292,58 L262,104 L196,118 L150,96 L118,104 Z" fill="#bcd7ff" stroke="#7aa7e8" stroke-width="1.5"/>';
+  html += '<path d="M196,118 L262,104 L306,128 L318,178 L262,198 L206,182 L188,148 Z" fill="#ffd9a8" stroke="#e8a75c" stroke-width="1.5"/>';
+  html += '<text x="196" y="52" font-size="14.5" font-weight="900" fill="#0a3d91">로스앤젤레스 카운티</text>';
+  html += '<text x="238" y="152" font-size="14.5" font-weight="900" fill="#9a5b12">오렌지 카운티</text>';
+  var cities = [["LA 한인타운",168,66],["토랜스",158,102],["세리토스",216,104],["가든그로브",238,128],["부에나파크",252,116],["풀러턴",272,108],["어바인",282,158]];
+  cities.forEach(function(c){
+    html += '<circle cx="'+c[1]+'" cy="'+c[2]+'" r="3.2" fill="#5b6a7a"/>';
+    html += '<text x="'+(c[1]+6)+'" y="'+(c[2]+3.5)+'" font-size="10.5" font-weight="700" fill="#40506a">'+c[0]+'</text>';
+  });
+  html += '<g><circle cx="212" cy="86" r="17" fill="#c9a227" stroke="#fff" stroke-width="3"/>'
+    + '<text x="212" y="91" text-anchor="middle" font-size="15" font-weight="900" fill="#0a1e50">'+socal.length+'</text></g>';
+  html += '<text x="330" y="200" font-size="10" fill="#5b6a7a">도시 표시는 위치 안내용</text>';
+  svg.innerHTML = html;
+  var byStore = {};
+  socal.forEach(function(d){ byStore[d.store]=(byStore[d.store]||0)+1; });
+  document.getElementById("socalStores").innerHTML = Object.keys(byStore).sort(function(a,b){return byStore[b]-byStore[a];})
+    .map(function(s){ return "<span>"+esc(s)+" "+byStore[s]+"개</span>"; }).join("");
+  document.getElementById("socalBtn").textContent = "남가주 세일 "+socal.length+"개 보기";
+  document.getElementById("socalBtn").addEventListener("click", function(){
+    applyRegion(["남가주 LA·오렌지카운티"], "남가주");
+    document.getElementById("dealGrid").scrollIntoView({behavior:"smooth", block:"start"});
+  });
+})();
+
+/* ---------- region filter ---------- */
+var ALIAS = {"남가주":["남가주 LA·오렌지카운티"],"로스앤젤레스":["남가주 LA·오렌지카운티"],"로스엔젤레스":["남가주 LA·오렌지카운티"],"오렌지":["남가주 LA·오렌지카운티"],"부에나파크":["남가주 LA·오렌지카운티"],"풀러턴":["남가주 LA·오렌지카운티"],"가든그로브":["남가주 LA·오렌지카운티"],"어바인":["남가주 LA·오렌지카운티"],"토랜스":["남가주 LA·오렌지카운티"],"세리토스":["남가주 LA·오렌지카운티"],"한인타운":["남가주 LA·오렌지카운티"],"샌디에이고":["샌디에이고"],"새크라멘토":["새크라멘토"],"베이":["북가주 베이지역"],"샌프란시스코":["북가주 베이지역"],"산호세":["북가주 베이지역"],"오클랜드":["북가주 베이지역"],"뉴욕":["뉴욕·뉴저지"],"뉴저지":["뉴욕·뉴저지"],"시카고":["시카고"],"달라스":["달라스"],"휴스턴":["휴스턴"],"시애틀":["시애틀"],"포틀랜드":["포틀랜드"],"라스베이거스":["라스베이거스"],"베가스":["라스베이거스"],"피닉스":["피닉스·애리조나"],"애리조나":["피닉스·애리조나"],"아리조나":["피닉스·애리조나"],"덴버":["덴버·콜로라도"],"콜로라도":["덴버·콜로라도"],"미니애폴리스":["미니애폴리스"],"미네소타":["미니애폴리스"],"디트로이트":["디트로이트"],"미시간":["디트로이트"],"필라델피아":["필라델피아"],"워싱턴":["워싱턴DC·버지니아·메릴랜드","메릴랜드·버지니아"],"버지니아":["워싱턴DC·버지니아·메릴랜드","메릴랜드·버지니아"],"메릴랜드":["워싱턴DC·버지니아·메릴랜드","메릴랜드·버지니아"],"보스턴":["보스턴"],"아틀란타":["아틀란타"],"애틀랜타":["아틀란타"],"조지아":["아틀란타"],"플로리다":["플로리다"],"마이애미":["플로리다"],"올랜도":["플로리다"],"노스캐롤라이나":["노스캐롤라이나"],"캐롤라이나":["노스캐롤라이나"],"샬럿":["노스캐롤라이나"],"테네시":["테네시"],"오하이오":["오하이오"],"세인트루이스":["세인트루이스"],"미주리":["세인트루이스"],"텍사스":["달라스","휴스턴"],"캘리포니아":["남가주 LA·오렌지카운티","북가주 베이지역","샌디에이고","새크라멘토"]};
+function zipRegions(zip){
+  var p = parseInt(zip.slice(0,3),10); if(isNaN(p)) return null;
+  if((p>=900&&p<=908)||(p>=910&&p<=918)||(p>=926&&p<=935)) return ["남가주 LA·오렌지카운티"];
+  if(p>=919&&p<=921) return ["샌디에이고"];
+  if(p>=940&&p<=949) return ["북가주 베이지역"];
+  if(p>=956&&p<=958) return ["새크라멘토"];
+  if(p>=970&&p<=972) return ["포틀랜드"];
+  if(p>=980&&p<=981) return ["시애틀"];
+  if(p>=890&&p<=891) return ["라스베이거스"];
+  if(p>=850&&p<=853) return ["피닉스·애리조나"];
+  if(p>=800&&p<=802) return ["덴버·콜로라도"];
+  if(p>=750&&p<=753) return ["달라스"];
+  if(p>=770&&p<=772) return ["휴스턴"];
+  if(p>=606&&p<=608) return ["시카고"];
+  if(p===303) return ["아틀란타"];
+  if(p>=100&&p<=102) return ["뉴욕·뉴저지"];
+  if(p>=200&&p<=205) return ["워싱턴DC·버지니아·메릴랜드","메릴랜드·버지니아"];
+  if(p>=330&&p<=334) return ["플로리다"];
+  if(p===554) return ["미니애폴리스"];
+  if(p===482) return ["디트로이트"];
+  if(p===191) return ["필라델피아"];
+  if(p>=21&&p<=22) return ["보스턴"];
+  return null;
+}
+function resolveRegionInput(raw){
+  var q = (raw||"").trim(); if(!q) return null;
+  if(/^\d{5}/.test(q)){ var z = zipRegions(q); if(z) return {labels:z, label:q}; }
+  var low = q.toLowerCase().replace(/\s+/g,"");
+  var keys = Object.keys(ALIAS);
+  for(var i=0;i<keys.length;i++){ if(low.indexOf(keys[i].toLowerCase())>=0) return {labels:ALIAS[keys[i]], label:q}; }
+  var labels = Object.keys(regionCounts).filter(function(r){ return r.replace(/\s+/g,"").indexOf(low)>=0 || low.indexOf(r.replace(/\s+/g,""))>=0; });
+  if(labels.length) return {labels:labels, label:q};
+  return {labels:[], label:q};
+}
+function applyRegion(labels, label){
+  if(!labels){ state.region=null; state.regionLabel=""; }
+  else { state.region=labels; state.regionLabel=label||labels.map(shortOf).join("·"); }
+  renderChips(); renderDeals(); updateRegionNote();
+}
+function updateRegionNote(){
+  var note = document.getElementById("regionNote");
+  if(!state.region){ note.style.display="none"; note.innerHTML=""; return; }
+  var mine = deals.filter(function(d){ return d.scope==="지역 매장" && state.region.indexOf(d.region)>=0; }).length;
+  note.style.display="block";
+  note.innerHTML = mine>0
+    ? "<b>"+esc(state.regionLabel)+"</b> 지역 세일 "+mine+"개가 먼저 보여요. 아래에는 전국 세일이 이어집니다."
+    : "<b>"+esc(state.regionLabel)+"</b> 근처에서 확인된 지역 세일은 아직 없어요. 전국 세일을 보여드립니다.";
+}
+function renderChips(){
+  var wrap = document.getElementById("regionChips");
+  var regions = Object.keys(regionCounts).sort(function(a,b){ return regionCounts[b]-regionCounts[a]; });
+  var html = '<button type="button" class="chip'+(!state.region?" on":"")+'" data-r="">전체 지역</button>';
+  regions.forEach(function(r){
+    var on = state.region && state.region.indexOf(r)>=0;
+    html += '<button type="button" class="chip'+(on?" on":"")+'" data-r="'+esc(r)+'">'+esc(shortOf(r))+' <span class="n">'+regionCounts[r]+'</span></button>';
+  });
+  wrap.innerHTML = html;
+  Array.prototype.forEach.call(wrap.querySelectorAll(".chip"), function(ch){
+    ch.addEventListener("click", function(){
+      var r = ch.getAttribute("data-r");
+      if(!r) applyRegion(null); else applyRegion([r], shortOf(r));
+    });
+  });
+}
+document.getElementById("regionBtn").addEventListener("click", function(){
+  var v = document.getElementById("regionInput").value;
+  var res = resolveRegionInput(v);
+  if(!v.trim()){ applyRegion(null); return; }
+  if(res && res.labels.length){ applyRegion(res.labels, v.trim()); }
+  else { state.region=[]; state.regionLabel=v.trim(); renderChips(); renderDeals(); updateRegionNote(); }
+});
+document.getElementById("regionInput").addEventListener("keydown", function(e){ if(e.key==="Enter"){ document.getElementById("regionBtn").click(); } });
+
+/* ---------- categories ---------- */
+(function buildCats(){
+  var counts = {};
+  deals.forEach(function(d){ counts[d.category]=(counts[d.category]||0)+1; });
+  var cats = CAT_ORDER.filter(function(c){ return counts[c]; });
+  Object.keys(counts).forEach(function(c){ if(cats.indexOf(c)<0) cats.push(c); });
+  var row = document.getElementById("catRow");
+  var html = '<button type="button" class="cat allc on" data-c="전체">전체 '+deals.length+'</button>';
+  cats.forEach(function(c){
+    html += '<button type="button" class="cat" data-c="'+esc(c)+'" style="background:'+(CAT_COLORS[c]||"#64748b")+'">'+esc(c)+' '+counts[c]+'</button>';
+  });
+  row.innerHTML = html;
+  Array.prototype.forEach.call(row.querySelectorAll(".cat"), function(b){
+    b.addEventListener("click", function(){
+      state.cat = b.getAttribute("data-c");
+      Array.prototype.forEach.call(row.querySelectorAll(".cat"), function(x){ x.classList.toggle("on", x===b); });
+      renderDeals();
+    });
+  });
+})();
+
+/* ---------- deal cards ---------- */
+function dealCard(d, mine){
+  var h = '<article class="card">';
+  if(d.imageUrl){
+    h += '<div class="thumb"><img src="'+esc(d.imageUrl)+'" alt="" loading="lazy" onerror="this.parentNode.style.display=\'none\'">'
+      + (d.discountPct? '<span class="disc">-'+d.discountPct+'%</span>':'') + '</div>';
+  }
+  h += '<div class="body"><div class="badges">'
+    + '<span class="badge store" style="background:'+storeColor(d.store)+'">'+esc(d.store)+'</span>'
+    + '<span class="badge" style="background:'+(CAT_COLORS[d.category]||"#64748b")+'">'+esc(d.category)+'</span>'
+    + (mine? '<span class="badge mine">내 지역</span>':'')
+    + '</div>'
+    + '<h3>'+esc(d.name)+'</h3>'
+    + (d.description? '<div class="desc">'+esc(d.description)+'</div>':'')
+    + '<div class="priceRow"><span class="price">'+fmt(d.salePrice)+'</span>'
+    + (d.originalPrice? '<span class="orig">'+fmt(d.originalPrice)+'</span>':'')
+    + (!d.imageUrl && d.discountPct? '<span class="badge" style="background:linear-gradient(90deg,#c9a227,#f0d47a);color:#0a1e50">-'+d.discountPct+'%</span>':'')
+    + '</div>'
+    + '<div class="meta"><span class="badge scope">'+esc(d.scope)+(d.region? " · "+esc(shortOf(d.region)):"")+'</span>'
+    + (d.conditions? ' <span class="badge cond">'+esc(d.conditions)+'</span>':'')
+    + (d.endDate? '<br><span class="end'+(daysUntil(d.endDate)<=3?" soon":"")+'">기간: ~'+korDate(d.endDate)+'까지</span>':'')
+    + '</div>'
+    + '<div class="cardBtns"><a class="goBtn" href="'+esc(d.url)+'" target="_blank" rel="noopener">보러 가기</a>'
+    + (d.storePhone? '<a class="telBtn" href="tel:'+esc(d.storePhone.replace(/[^0-9+]/g,""))+'">📞 전화</a>':'')
+    + '</div></div></article>';
+  return h;
+}
+function renderDeals(){
+  var q = state.query.trim().toLowerCase();
+  var list = deals.filter(function(d){
+    if(state.cat!=="전체" && d.category!==state.cat) return false;
+    if(q && (d.name+" "+d.store+" "+d.category).toLowerCase().indexOf(q)<0) return false;
+    return true;
+  });
+  var html = "";
+  if(state.region){
+    var mine = list.filter(function(d){ return d.scope==="지역 매장" && state.region.indexOf(d.region)>=0; });
+    var nat = list.filter(function(d){ return d.scope!=="지역 매장"; });
+    html = mine.map(function(d){ return dealCard(d,true); }).join("") + nat.map(function(d){ return dealCard(d,false); }).join("");
+    document.getElementById("dealEmpty").style.display = (mine.length+nat.length)? "none":"block";
+  } else {
+    html = list.map(function(d){ return dealCard(d,false); }).join("");
+    document.getElementById("dealEmpty").style.display = list.length? "none":"block";
+  }
+  document.getElementById("dealGrid").innerHTML = html;
+}
+document.getElementById("searchInput").addEventListener("input", function(e){ state.query = e.target.value; renderDeals(); });
+
+/* ---------- coupons ---------- */
+function renderCoupons(){
+  var html = coupons.map(function(c){
+    var h = '<article class="card cpn">';
+    if(c.imageUrl){
+      h += '<div class="thumb"><img src="'+esc(c.imageUrl)+'" alt="" loading="lazy" onerror="this.parentNode.style.display=\'none\'"></div>';
+    }
+    h += '<div class="body"><div class="badges"><span class="badge store" style="background:'+storeColor(c.store)+'">'+esc(c.store)+'</span></div>'
+      + '<h3>'+esc(c.description)+'</h3>'
+      + (c.code? '<div class="codeChip" data-code="'+esc(c.code)+'"><span class="lab">쿠폰 코드</span><span class="code">'+esc(c.code)+'</span><span class="cp">눌러서 복사</span></div>':'')
+      + '<div class="meta">'+esc(c.howToUse||"")
+      + (c.expiryDate? '<br><span class="end'+(daysUntil(c.expiryDate)<=3?" soon":"")+'">만료: ~'+korDate(c.expiryDate)+'까지</span>':'')
+      + '</div>'
+      + '<div class="cardBtns"><a class="goBtn" href="'+esc(c.url)+'" target="_blank" rel="noopener">쿠폰 받기</a>'
+      + (c.storePhone? '<a class="telBtn" href="tel:'+esc(c.storePhone.replace(/[^0-9+]/g,""))+'">📞 전화</a>':'')
+      + '</div></div></article>';
+    return h;
+  }).join("");
+  document.getElementById("cpnGrid").innerHTML = html;
+  document.getElementById("cpnEmpty").style.display = coupons.length? "none":"block";
+  Array.prototype.forEach.call(document.querySelectorAll(".codeChip"), function(ch){
+    ch.addEventListener("click", function(){
+      var code = ch.getAttribute("data-code");
+      if(navigator.clipboard){ navigator.clipboard.writeText(code).catch(function(){}); }
+      ch.querySelector(".cp").textContent = "복사됨 ✓";
+      setTimeout(function(){ ch.querySelector(".cp").textContent = "눌러서 복사"; }, 1600);
+    });
+  });
+}
+
+/* ---------- tabs ---------- */
+function setTab(t){
+  state.tab = t;
+  document.getElementById("tabDeals").classList.toggle("on", t==="deals");
+  document.getElementById("tabCoupons").classList.toggle("on", t==="coupons");
+  document.getElementById("dealsView").style.display = t==="deals"? "block":"none";
+  document.getElementById("couponsView").style.display = t==="coupons"? "block":"none";
+}
+document.getElementById("tabDeals").addEventListener("click", function(){ setTab("deals"); });
+document.getElementById("tabCoupons").addEventListener("click", function(){ setTab("coupons"); });
+
+/* ---------- install ---------- */
+var deferredPrompt = null;
+window.addEventListener("beforeinstallprompt", function(e){ e.preventDefault(); deferredPrompt = e; });
+var isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone;
+var installBtn = document.getElementById("installBtn");
+if(!isStandalone){ installBtn.style.display = "block"; }
+installBtn.addEventListener("click", function(){
+  if(deferredPrompt){
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then(function(){ deferredPrompt = null; });
+  } else {
+    var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    document.getElementById("guideIos").style.display = isIOS? "block":"none";
+    document.getElementById("guideAndroid").style.display = isIOS? "none":"block";
+    document.getElementById("guideModal").classList.add("show");
+  }
+});
+document.getElementById("guideClose").addEventListener("click", function(){ document.getElementById("guideModal").classList.remove("show"); });
+document.getElementById("guideModal").addEventListener("click", function(e){ if(e.target===this) this.classList.remove("show"); });
+
+if("serviceWorker" in navigator){ navigator.serviceWorker.register("sw.js").catch(function(){}); }
+
+renderChips();
+renderDeals();
+renderCoupons();
+})();
+</script>
+</body>
+</html>
