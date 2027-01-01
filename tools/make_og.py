@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """미국 세일 알리미 — og.jpg(1200x630) + PWA 아이콘 생성
-무료나눔 밝은 스타일: 밝은 실제 쇼핑 사진이 캔버스의 약 76%(476px)를 채우고(어두운 오버레이 없음)
-+ 금색 헤어라인, 아래 얇은 흰 패널 바에 큰 남색 Black Han Sans 제목(116px)과
-부제·날짜·주소 알약을 한 줄에 배치.
+밝은 실제 쇼핑 사진이 캔버스 전체를 채우고(풀블리드), 아래 86px 남색 밴드에만
+흰색 Black Han Sans 제목·부제·날짜를 배치 — 카톡 미리보기에서 사진이 작아지지 않게.
 사용법: python3 tools/make_og.py [YYYY-MM-DD]  (생략 시 data.js의 lastUpdated 사용)
 매일 갱신 시 날짜만 바꿔 다시 실행하면 og.jpg 날짜가 바뀐다.
 """
@@ -52,48 +51,33 @@ def korean_date(iso):
 
 def make_og(iso):
     W, H = 1200, 630
-    PHOTO_H = 476
     src = Image.open(PHOTO).convert("RGB")
-    target_ratio = W / PHOTO_H
+    target_ratio = W / H
     sw, sh = src.size
     crop_h = int(sw / target_ratio)
-    y0 = int(sh * 0.10)
+    # Subject (face + shopping bags) sits in the upper-middle; crop there so
+    # KakaoTalk's preview box shows the photo itself, not a squeezed panel.
+    y0 = int(sh * 0.08)
     y0 = max(0, min(y0, sh - crop_h))
-    photo = src.crop((0, y0, sw, y0 + crop_h)).resize((W, PHOTO_H), Image.LANCZOS)
+    photo = src.crop((0, y0, sw, y0 + crop_h)).resize((W, H), Image.LANCZOS)
     photo = ImageEnhance.Brightness(photo).enhance(1.06)
     photo = ImageEnhance.Color(photo).enhance(1.05)
 
-    og = Image.new("RGB", (W, H), PANEL)
-    og.paste(photo, (0, 0))
+    og = photo
     d = ImageDraw.Draw(og, "RGBA")
-    d.rectangle([0, PHOTO_H, W, PHOTO_H + 5], fill=GOLD)
-
-    X = 58
-    t1 = "미국 세일 알리미"
-    tsize = 116
-    tf = font(BHS, tsize)
-    while d.textlength(t1, font=tf) > W - 2 * X and tsize > 40:
-        tsize -= 2
-        tf = font(BHS, tsize)
-    d.text((X, PHOTO_H + 8), t1, font=tf, fill=NAVY)
-
-    # 얇은 패널 바 하단 한 줄: 부제 + 날짜 (왼쪽) / 주소 알약 (오른쪽)
-    row_y = PHOTO_H + 118
+    # Bottom navy band, thin (86px) so the photo fills ~86% of the frame
+    BAND = 86
+    d.rectangle([0, H - BAND, W, H], fill=(10, 30, 80, 235))
+    d.rectangle([0, H - BAND, W, H - BAND + 5], fill=GOLD)
+    tf = font(BHS, 58)
+    d.text((48, H - BAND + 12), "미국 세일 알리미", font=tf, fill=(255, 255, 255))
+    info_f = font(PB, 30)
     info_txt = "미국 전역 모든 세일·쿠폰 매일 업데이트"
-    info_f = font(PB, 32)
-    d.text((X + 2, row_y), info_txt, font=info_f, fill=COBALT)
-    info_w = d.textlength(info_txt, font=info_f)
-    d.text((X + 2 + info_w + 26, row_y + 4), korean_date(iso) + " 확인",
-           font=font(PR, 26), fill=GRAY)
-
-    pill_txt = "worditda.github.io/sale114"
-    pf = font(PB, 23)
-    ptw = d.textlength(pill_txt, font=pf)
-    pw, ph = int(ptw) + 44, 42
-    px1, py1 = W - 58 - pw, PHOTO_H + 110
-    d.rounded_rectangle([px1, py1, px1 + pw, py1 + ph], radius=ph // 2,
-                        fill=NAVY, outline=GOLD, width=2)
-    d.text((px1 + 22, py1 + (ph - 23) // 2 - 2), pill_txt, font=pf, fill=(255, 255, 255))
+    d.text((430, H - BAND + 26), info_txt, font=info_f, fill=(240, 212, 122))
+    date_f = font(PR, 26)
+    date_txt = korean_date(iso) + " 확인"
+    dw = d.textlength(date_txt, font=date_f)
+    d.text((W - 48 - dw, H - BAND + 28), date_txt, font=date_f, fill=(220, 234, 255))
 
     out = os.path.join(BASE, "og.jpg")
     og.save(out, quality=92)
