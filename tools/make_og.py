@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """미국 세일 알리미 — og.jpg(1200x630) + PWA 아이콘 생성
-무료나눔 밝은 스타일: 위 밝은 실제 쇼핑 사진(어두운 오버레이 없음) + 금색 헤어라인,
-아래 흰 패널 + 진한 남색 Black Han Sans 제목 + 날짜/한 줄 문구 + 남색 알약.
+무료나눔 밝은 스타일: 밝은 실제 쇼핑 사진이 캔버스의 약 76%(476px)를 채우고(어두운 오버레이 없음)
++ 금색 헤어라인, 아래 얇은 흰 패널 바에 큰 남색 Black Han Sans 제목(116px)과
+부제·날짜·주소 알약을 한 줄에 배치.
 사용법: python3 tools/make_og.py [YYYY-MM-DD]  (생략 시 data.js의 lastUpdated 사용)
 매일 갱신 시 날짜만 바꿔 다시 실행하면 og.jpg 날짜가 바뀐다.
 """
@@ -51,7 +52,7 @@ def korean_date(iso):
 
 def make_og(iso):
     W, H = 1200, 630
-    PHOTO_H = 336
+    PHOTO_H = 476
     src = Image.open(PHOTO).convert("RGB")
     target_ratio = W / PHOTO_H
     sw, sh = src.size
@@ -69,25 +70,30 @@ def make_og(iso):
 
     X = 58
     t1 = "미국 세일 알리미"
-    tsize = 92
+    tsize = 116
     tf = font(BHS, tsize)
     while d.textlength(t1, font=tf) > W - 2 * X and tsize > 40:
         tsize -= 2
         tf = font(BHS, tsize)
-    d.text((X, PHOTO_H + 26), t1, font=tf, fill=NAVY)
+    d.text((X, PHOTO_H + 8), t1, font=tf, fill=NAVY)
 
+    # 얇은 패널 바 하단 한 줄: 부제 + 날짜 (왼쪽) / 주소 알약 (오른쪽)
+    row_y = PHOTO_H + 118
     info_txt = "미국 전역 모든 세일·쿠폰 매일 업데이트"
-    d.text((X + 2, PHOTO_H + 26 + int(tsize * 1.28)), info_txt, font=font(PB, 36), fill=COBALT)
-    d.text((X + 2, 556), korean_date(iso) + " 확인", font=font(PR, 29), fill=GRAY)
+    info_f = font(PB, 32)
+    d.text((X + 2, row_y), info_txt, font=info_f, fill=COBALT)
+    info_w = d.textlength(info_txt, font=info_f)
+    d.text((X + 2 + info_w + 26, row_y + 4), korean_date(iso) + " 확인",
+           font=font(PR, 26), fill=GRAY)
 
     pill_txt = "worditda.github.io/sale114"
-    pf = font(PB, 27)
+    pf = font(PB, 23)
     ptw = d.textlength(pill_txt, font=pf)
-    pw, ph = int(ptw) + 52, 58
-    px1, py1 = W - 58 - pw, 522
+    pw, ph = int(ptw) + 44, 42
+    px1, py1 = W - 58 - pw, PHOTO_H + 110
     d.rounded_rectangle([px1, py1, px1 + pw, py1 + ph], radius=ph // 2,
                         fill=NAVY, outline=GOLD, width=2)
-    d.text((px1 + 26, py1 + (ph - 27) // 2 - 3), pill_txt, font=pf, fill=(255, 255, 255))
+    d.text((px1 + 22, py1 + (ph - 23) // 2 - 2), pill_txt, font=pf, fill=(255, 255, 255))
 
     out = os.path.join(BASE, "og.jpg")
     og.save(out, quality=92)
